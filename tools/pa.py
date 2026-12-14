@@ -15,6 +15,7 @@ from kit import ROOT, APKS, CURRENT, apk, material, require, whisper
 
 sys.path.insert(0, str(ROOT/"android"))
 import gateway
+import pa_update
 import harness_input
 
 APP = "local.pa.lx04"
@@ -162,7 +163,7 @@ def main():
     os.umask(0o077)
     parser=argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("action",nargs="?",default="status",
-                        choices=["status","prepare","serve","inspect","install","pair","home","standby"])
+                        choices=["status","update","withdraw","update-status","prepare","serve","inspect","install","pair","home","standby"])
     parser.add_argument("profile",nargs="?",choices=PROFILES)
     parser.add_argument("--host")
     parser.add_argument("--peer")
@@ -187,6 +188,26 @@ def main():
         return status()
     if not a.profile:
         parser.error("Choose lx04 or x8f")
+    if a.action in ("update","withdraw","update-status"):
+        folder = state(a.profile)
+        if a.action == "withdraw":
+            pa_update.withdraw(folder)
+            print(a.profile, "已撤回更新，已下载的文件不受影响")
+            return
+        profile_check(a.profile)
+        if a.action == "update":
+            if a.version != CURRENT:
+                parser.error("仅能发布当前版本")
+            data = pa_update.publish(folder, ROOT/"android/AndroidManifest.xml", apk(), APKS[CURRENT])
+            print(a.profile, data["version"], "已备好，24 小时内有效。请在设备上确认安装。")
+        else:
+            data = pa_update.offer(folder)
+            if not data:
+                print(a.profile, "当前没有可用更新")
+            else:
+                print(a.profile, data["version"], "设备已回报相同的安装包摘要" if
+                      pa_update.confirmed(folder, data) else "未收到安装校验回执")
+        return
     if a.action=="prepare":
         if not a.host or not a.peer:
             parser.error("Set --host and --peer")

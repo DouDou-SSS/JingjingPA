@@ -20,6 +20,7 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 改动记录
 0.21.2 及以前的大肥鱼素材基于选定的 Q 版参考图，重新设计表情和姿势，使用 AI 辅助制作动画，并经过剪辑、透明化、校色和缩放。包括保留在资源目录但未启用的吃饭动作。
+0.23.0 已移除以下 0.22.0 添加的全部图集动画及静帧。保留历史改动说明。
 0.22.0 增加来自 YunYueSama 仓库 assets/whale/v4 的整身动作，按鲸鲸PA 的脚底位置裁切、缩放及编排，调整节奏、起落和收尾，组合睡下与起身，转为透明 WebP 并选取预览静帧。
 https://github.com/YunYueSama/codex-deepseek-pet/tree/e3c4596fa146d10bcfa78d0e01d33a883cbdd157/assets/whale/v4
 

@@ -26,6 +26,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import harness_input
 import harness_reply
 import speech_captions
+import pa_update
 
 RATE = 16_000
 MAX_RECORD_BYTES = RATE * 2 * 20
@@ -365,6 +366,7 @@ class ProbeHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         if self.path == "/next" and code in (200, 204):
+            pa_update.notify(self)
             editor = getattr(self.server, "clock_editor", None)
             if editor is not None:
                 value = editor.offer(self.headers.get("X-PA-Clock"))
@@ -391,6 +393,8 @@ class ProbeHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.authorized():
             return self.answer(403)
+        if self.path == pa_update.META or self.path.startswith(pa_update.BASE):
+            return pa_update.respond(self)
         if self.path == "/sessions":
             if self.server.harness_socket is None:
                 return self.answer(501)

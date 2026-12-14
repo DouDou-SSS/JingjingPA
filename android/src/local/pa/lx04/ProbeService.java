@@ -667,11 +667,13 @@ public final class ProbeService extends Service {
             if (playbackReceipt != null) acknowledge();
             HttpsURLConnection request = getConnection().open("/next");
             try {
+                AppUpdate.identify(this, request);
                 request.setRequestProperty("X-PA-Clock",DialLayout.current.wire);
                 int generation = styleGeneration;
                 if (!particles) request.setRequestProperty("X-PA-View","whale");
                 request.setRequestProperty("X-PA-Captions", "1");
                 int code = request.getResponseCode();
+                if (code==200 || code==204) AppUpdate.notice(this, request);
                 if (code==200 || code==204)
                     DialLayout.receive(this,request.getHeaderField("X-PA-Clock"));
                 if (generation == styleGeneration && !particles && !capturing.get() && !changingSession
@@ -844,27 +846,27 @@ public final class ProbeService extends Service {
     }
 
     private Connection getConnection() throws Exception {
-        if (connection == null) connection = new Connection();
+        if (connection == null) connection = new Connection(this);
         return connection;
     }
 
     private void update(String message) { status = message; }
 
-    private final class Connection {
+    static final class Connection {
         private final URL base;
         private final String token;
         private final SSLContext tls;
 
-        Connection() throws Exception {
+        Connection(android.content.Context context) throws Exception {
             Properties config = new Properties();
-            try (FileInputStream input = openFileInput("probe.properties")) { config.load(input); }
+            try (FileInputStream input = context.openFileInput("probe.properties")) { config.load(input); }
             base = new URL(config.getProperty("origin"));
             token = config.getProperty("token");
             if (!"https".equals(base.getProtocol()) || token == null || !token.matches("[a-f0-9]{64}")) {
                 throw new IOException("invalid PA setup");
             }
             Certificate certificate;
-            try (FileInputStream input = openFileInput("mac-ca.pem")) {
+            try (FileInputStream input = context.openFileInput("mac-ca.pem")) {
                 certificate = CertificateFactory.getInstance("X.509").generateCertificate(input);
             }
             KeyStore pinned = KeyStore.getInstance(KeyStore.getDefaultType());

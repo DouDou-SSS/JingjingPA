@@ -6,7 +6,7 @@
 
 原型「溟月」来自[上善无形](https://t.bilibili.com/1231980045693616162)，DeepSeek 女仆鲸鱼娘由 [ZipZipPipe](https://www.pixiv.net/artworks/148186519) 二次设计，见[原作许可说明](https://www.bilibili.com/video/BV1tE9XBbErS/)。Q 版角色和动画作者 **YunYueSama**，仓库 [YunYueSama/codex-deepseek-pet](https://github.com/YunYueSama/codex-deepseek-pet)。保留[上游完整署名许可](android/assets/licenses/whale/LICENSE)和[素材来源说明](android/assets/licenses/whale/ASSET_LICENSE.md)。
 
-鲸鲸PA 重绘了部分表情和动作，剪辑、校色并制作透明动画，另从上游整身图集编排了待机动作。**角色改编、衍生动画及预览图中的角色部分按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 共享**。请署名、注明改动、仅作非商业使用，并以相同方式共享改编内容。详见[完整署名和修改记录](android/assets/licenses/whale/PA.txt)。个别社区参考图的原始来源仍待核实。
+鲸鲸PA 重绘了部分表情和动作，剪辑、校色并制作透明动画，保留原有八组动画，已移除 0.22.0 新增的上游图集动画。**角色改编、衍生动画及预览图中的角色部分按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 共享**。请署名、注明改动、仅作非商业使用，并以相同方式共享改编内容。详见[完整署名和修改记录](android/assets/licenses/whale/PA.txt)。个别社区参考图的原始来源仍待核实。
 
 独立原创代码和文档继续采用 [MIT](LICENSE)。角色、字体、模型和其他第三方内容遵循各自的许可。本社区项目不代表相关作者、小米或 DeepSeek 官方。
 

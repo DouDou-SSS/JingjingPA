@@ -86,19 +86,7 @@
         "speaking": 100,
         "happy": 100,
         "gentle": 100,
-        "rice": 95,
-        "wave": 100,
-        "dance": 100,
-        "nap": 100,
-        "hop": 100,
-        "hum": 100,
-        "tail": 100,
-        "token": 100,
-        "stretch": 100,
-        "peek": 100,
-        "book": 100,
-        "ponder": 100,
-        "nod": 100
+        "rice": 95
       }
     },
     "lx04": {
@@ -180,19 +168,7 @@
         "speaking": 100,
         "happy": 100,
         "gentle": 100,
-        "rice": 95,
-        "wave": 100,
-        "dance": 100,
-        "nap": 100,
-        "hop": 100,
-        "hum": 100,
-        "tail": 100,
-        "token": 100,
-        "stretch": 100,
-        "peek": 100,
-        "book": 100,
-        "ponder": 100,
-        "nod": 100
+        "rice": 95
       }
     }
   }

@@ -10,7 +10,7 @@ const {once}=require('node:events');
 const root=path.resolve(process.argv[2]);
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'pa-layout-'));
 for(const name of ['01.png','02.png','03.png','04.png','whale']){
-  fs.symlinkSync(path.join(root,name==="whale"?"":"scenes",name),path.join(tmp,name));
+  fs.symlinkSync(path.join(root,name==="whale"||!fs.existsSync(path.join(root,"scenes"))?"":"scenes",name),path.join(tmp,name));
 }
 const destination=path.join(tmp,'卡通布局.json');
 const server=spawn('python3',['-Bu',path.join(__dirname,'serve.py'),tmp,'--port','0','--output',destination],{stdio:['ignore','pipe','inherit']});
@@ -126,9 +126,7 @@ const capture=process.env.PA_LAYOUT_CAPTURE;
     }
     const beforePoses=await read();
     const keys=await page.locator('#pose option').evaluateAll(options=>options.map(o=>o.value));
-    const idle = await page.evaluate(()=>Object.keys(window.paIdleClips));
-    assert.equal(idle.length,12);
-    assert.deepEqual(keys,['rest','greeting','listening','waiting','working','speaking','happy','gentle',...idle]);
+    assert.deepEqual(keys,['rest','greeting','listening','waiting','working','speaking','happy','gentle']);
     const setScale=async n=>{
       await page.fill('#poseScaleNumber',String(n));
       await page.press('#poseScaleNumber','Enter');
@@ -229,19 +227,14 @@ const capture=process.env.PA_LAYOUT_CAPTURE;
       const bad=structuredClone(changed);bad.devices.x8f.poseScales.working=scale;
       assert.equal((await requestSave(bad)).status(),400);
     }
-    const oldLayout=structuredClone(changed);
-    for(const p of Object.values(oldLayout.devices))for(const key of idle) delete p.poseScales[key];
-    assert.equal((await requestSave(oldLayout)).status(),400);
+    const retired=structuredClone(changed);
+    for (const p of Object.values(retired.devices))for(let n=0;n<12;n++)p.poseScales['old'+n]=100;
+    assert.equal((await requestSave(retired)).status(),400);
     await page.evaluate(()=>localStorage.clear());
-    fs.writeFileSync(destination,JSON.stringify(oldLayout));
+    fs.writeFileSync(destination,JSON.stringify(retired));
     await page.reload();await page.waitForSelector('#target option',{state:'attached'});
-    const migrated=await read();
-    for(const [key,p] of Object.entries(migrated.devices)){
-      assert.deepEqual(p.items,changed.devices[key].items);
-      for(const slug of idle)assert.equal(p.poseScales[slug],100);
-      assert.equal(p.poseScales.working,changed.devices[key].poseScales.working);
-    }
-    assert.deepEqual(JSON.parse(fs.readFileSync(destination)),oldLayout);
+    assert.deepEqual(await read(),changed);
+    assert.deepEqual(JSON.parse(fs.readFileSync(destination)),retired);
     const legacy=structuredClone(changed);
     for(const profile of Object.values(legacy.devices))delete profile.items.clockLayout;
     assert.equal((await requestSave(legacy)).status(),400);
@@ -265,7 +258,7 @@ const capture=process.env.PA_LAYOUT_CAPTURE;
     assert.equal(upgraded.version,2);
     for(const [key,profile] of Object.entries(legacy.devices)){
       assert.deepEqual(upgraded.devices[key].items,changed.devices[key].items);
-      assert.deepEqual(Object.values(upgraded.devices[key].poseScales),Array(keys.length+1).fill(100));
+      assert.deepEqual(Object.values(upgraded.devices[key].poseScales),Array(9).fill(100));
     }
     await setScale(86);await page.click('#save');
     await page.waitForFunction(()=>document.getElementById('status').textContent==='已保存到 Mac');
@@ -292,7 +285,7 @@ const capture=process.env.PA_LAYOUT_CAPTURE;
     await checkHidden();
     assert.deepEqual(JSON.parse(fs.readFileSync(destination)),await read());
     assert.deepEqual(errors,[]);
-    console.log('PASS both profiles, 27 drag targets, vertical/horizontal clock, v2 migration, 4 scenes, 40 live scales, v1 migration, hidden rice URL fallback, archived settings preserved');
+    console.log('PASS both profiles, 27 drag targets, vertical/horizontal clock, v2 migration, 4 scenes, 16 live scales, v1 migration, hidden rice URL fallback, archived settings preserved');
   } finally{
     await browser.close();
   }

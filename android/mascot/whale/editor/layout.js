@@ -11,8 +11,6 @@ const poses = {
 };
 // Coordinates are centers in device pixels. Avatar scale uses screen height as
 // the square WebP's side. Other scales are relative to each device's controls.
-const idleNames=Object.keys(window.paIdleClips);
-for(const key of idleNames)poses[key]=['待机 · '+window.paIdleClips[key][0],''];
 const labels = {
   avatar:'大肥鱼 · 角色', caption:'对话字幕', talk:'按住说话', voiceWake:'语音唤醒',
   replay:'重播', stopSpeech:'停止播报', time:'时间', battery:'电量', connect:'Mac 连接',
@@ -30,9 +28,9 @@ function upgrade(data){
     const profile=next.devices?.[key];
     if(!profile||typeof profile!=='object')return null;
     if(data.version===1)profile.poseScales=defaultScales();
-    // Older saved layouts have all the original controls but no idle scales.
-    if(profile.poseScales)for(const slug of idleNames){
-      if(!Object.hasOwn(profile.poseScales,slug))profile.poseScales[slug]=100;
+    // 0.22 also stored scales for retired clips. Preserve every retained size.
+    if(profile.poseScales)for(const pose of Object.keys(profile.poseScales)){
+      if(!storedPoses.includes(pose))delete profile.poseScales[pose];
     }
     if(profile.items && !profile.items.clockLayout){
       const items=profile.items;
@@ -114,9 +112,6 @@ const defaults = {
     }
   }
 };
-for(const model of Object.values(defaults.devices)){
-  for(const slug of idleNames)model.poseScales[slug]=100;
-}
 const localFile = location.protocol==='file:';
 const storageKey = 'PA.whale.layout.v2';
 const modelKeys = Object.keys(defaults.devices);

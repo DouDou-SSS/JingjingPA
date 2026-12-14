@@ -39,6 +39,7 @@ public final class MainActivity extends Activity {
             AssistantMascot.Motion motion = ProbeService.displayMotion(panel.usesParticles());
             boolean busy = motion != AssistantMascot.Motion.REST || ProbeService.changingSession
                 || (sessionDialog != null && sessionDialog.isShowing());
+            if (!busy && !panel.showingDial() && hasWindowFocus()) updates.remind();
             long now = SystemClock.elapsedRealtime();
             if (busy || wasBusy) lastInteraction = now;
             wasBusy = busy;
@@ -51,6 +52,7 @@ public final class MainActivity extends Activity {
         }
     };
     private AssistantPanel panel;
+    private final AppUpdate updates = new AppUpdate(this);
     private AlertDialog sessionDialog;
     private long lastInteraction;
     private boolean wakingByTouch;
@@ -78,6 +80,7 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        updates.cleanup();
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_FULLSCREEN);
         FrameLayout content = new FrameLayout(this);
         panel = new AssistantPanel(this, content);
@@ -122,18 +125,7 @@ public final class MainActivity extends Activity {
         panel.sessions.setOnClickListener(view -> openSessions());
         panel.connect.setOnClickListener(view -> send("connect"));
         panel.settings.setOnLongClickListener(view -> {
-            // Keep the settings tap and the particle screen unchanged.
-            if (panel.usesParticles()) return false;
-            StringBuilder credit = new StringBuilder();
-            try (java.io.BufferedReader reader = new java.io.BufferedReader(
-                    new java.io.InputStreamReader(getAssets().open("licenses/whale/PA.txt"), "UTF-8"))) {
-                String line;
-                while ((line = reader.readLine()) != null) credit.append(line).append('\n');
-            } catch (java.io.IOException error) {
-                return false;
-            }
-            showSessionsDialog(new AlertDialog.Builder(this).setTitle("角色与授权")
-                .setMessage(credit.toString()).setPositiveButton("关闭", null));
+            updates.menu();
             return true;
         });
         panel.settings.setOnClickListener(view -> {
@@ -221,7 +213,20 @@ public final class MainActivity extends Activity {
             .setNegativeButton("关闭", null);
     }
 
-    private AlertDialog showSessionsDialog(AlertDialog.Builder builder) {
+    void showCredits() {
+        StringBuilder credit = new StringBuilder();
+        try (java.io.BufferedReader reader = new java.io.BufferedReader(
+                new java.io.InputStreamReader(getAssets().open("licenses/whale/PA.txt"), "UTF-8"))) {
+            String line;
+            while ((line = reader.readLine()) != null) credit.append(line).append('\n');
+        } catch (java.io.IOException error) {
+            return;
+        }
+        showSessionsDialog(new AlertDialog.Builder(this).setTitle("角色与授权")
+            .setMessage(credit.toString()).setPositiveButton("关闭", null));
+    }
+
+    AlertDialog showSessionsDialog(AlertDialog.Builder builder) {
         sessionDialog = builder.show();
         if (panel.usesParticles()) tintSessionText(sessionDialog.getWindow().getDecorView());
         return sessionDialog;
@@ -348,6 +353,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override public void onDestroy() {
+        updates.close();
         if (sessionDialog != null) sessionDialog.dismiss();
         panel.destroyStage();
         super.onDestroy();
