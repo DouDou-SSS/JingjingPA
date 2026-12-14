@@ -1,0 +1,175 @@
+{
+  "version": 2,
+  "background": "03",
+  "devices": {
+    "x8f": {
+      "width": 1280,
+      "height": 800,
+      "items": {
+        "avatar": {
+          "x": 439,
+          "y": 422,
+          "scale": 100
+        },
+        "time": {
+          "x": 83,
+          "y": 49,
+          "scale": 100
+        },
+        "battery": {
+          "x": 188,
+          "y": 49,
+          "scale": 100
+        },
+        "connect": {
+          "x": 376,
+          "y": 49,
+          "scale": 100
+        },
+        "clockLayout": {
+          "x": 550,
+          "y": 49,
+          "scale": 100
+        },
+        "newSession": {
+          "x": 710,
+          "y": 49,
+          "scale": 100
+        },
+        "sessions": {
+          "x": 882,
+          "y": 49,
+          "scale": 100
+        },
+        "style": {
+          "x": 1054,
+          "y": 49,
+          "scale": 100
+        },
+        "settings": {
+          "x": 1214,
+          "y": 49,
+          "scale": 100
+        },
+        "caption": {
+          "x": 970,
+          "y": 422,
+          "scale": 100
+        },
+        "talk": {
+          "x": 1114,
+          "y": 146,
+          "scale": 100
+        },
+        "voiceWake": {
+          "x": 1144,
+          "y": 742,
+          "scale": 100
+        },
+        "replay": {
+          "x": 1092,
+          "y": 612,
+          "scale": 100
+        },
+        "stopSpeech": {
+          "x": 1111,
+          "y": 677,
+          "scale": 100
+        }
+      },
+      "poseScales": {
+        "rest": 100,
+        "greeting": 100,
+        "listening": 96,
+        "waiting": 100,
+        "working": 87,
+        "speaking": 100,
+        "happy": 100,
+        "gentle": 100,
+        "rice": 95
+      }
+    },
+    "lx04": {
+      "width": 800,
+      "height": 480,
+      "items": {
+        "avatar": {
+          "x": 274,
+          "y": 253,
+          "scale": 100
+        },
+        "time": {
+          "x": 52,
+          "y": 29,
+          "scale": 100
+        },
+        "connect": {
+          "x": 235,
+          "y": 29,
+          "scale": 100
+        },
+        "clockLayout": {
+          "x": 344,
+          "y": 29,
+          "scale": 100
+        },
+        "newSession": {
+          "x": 444,
+          "y": 29,
+          "scale": 100
+        },
+        "sessions": {
+          "x": 551,
+          "y": 29,
+          "scale": 100
+        },
+        "style": {
+          "x": 659,
+          "y": 29,
+          "scale": 100
+        },
+        "settings": {
+          "x": 759,
+          "y": 29,
+          "scale": 100
+        },
+        "caption": {
+          "x": 593,
+          "y": 253,
+          "scale": 150
+        },
+        "talk": {
+          "x": 678,
+          "y": 100,
+          "scale": 124
+        },
+        "voiceWake": {
+          "x": 715,
+          "y": 445,
+          "scale": 100
+        },
+        "replay": {
+          "x": 678,
+          "y": 367,
+          "scale": 100
+        },
+        "stopSpeech": {
+          "x": 692,
+          "y": 406,
+          "scale": 100
+        }
+      },
+      "poseScales": {
+        "rest": 100,
+        "greeting": 100,
+        "listening": 96,
+        "waiting": 100,
+        "working": 87,
+        "speaking": 100,
+        "happy": 100,
+        "gentle": 100,
+        "rice": 95
+      }
+    }
+  }
+}

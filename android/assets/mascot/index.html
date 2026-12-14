@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'">
+  <title>小帕</title>
+  <style>
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      background: transparent;
+    }
+    #character { display: block; width: 100vmin; height: 100vmin; object-fit: contain; }
+#whale-clock{display:none;pointer-events:none;position:absolute;width:100%;height:100%;left:0;top:0;filter:drop-shadow(0 2px 3px #10294765)}
+.whale-idle #whale-clock{display:block;animation:whale-float 7s ease-in-out infinite alternate}
+@keyframes whale-float{from{transform:translateY(-1.1%)}to{transform:translateY(1.1%)}}
+@media (prefers-reduced-motion: reduce){.whale-idle #whale-clock{animation:none}}
+  </style>
+</head>
+<body>
+  <svg id="whale-clock" aria-hidden="true"></svg>
+  <img id="character" alt="小帕 · 大肥鱼" src="whale/rest-still.webp">
+  <script src="coiny-clock.js"></script>
+  <script src="whale.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "lx04/lx04-flashtool.zip": "6135d30e12b511c81a6deaa276dca64f8a233fd7bde23de23d84864a5405bcf0",
+  "lx04/pyserial-3.5-py2.py3-none-any.whl": "c4451db6ba391ca6ca299fb3ec7bae67a5c55dde170964c7a14ceefec02f2cf0",
+  "lx04/sp5.5-image.zip": "2acdcfa7e4fdd113a49addb16590e3a854c580ac6225f8d8f15a6441a43c1d0f",
+  "lx04/wine-stable.tar.xz": "b50dc50ec7f41d58b115a6b685d4d1315ba3c797bd3aa0f49213f2703cb82388",
+  "platform-tools/NOTICE.txt": "4bb69d666c27e0d020613e9add9dbe3881aa826b6c4e3641821835616bf76ffb",
+  "platform-tools/adb": "a1c4253c2f7336dd3e600689aef1c451ca0c74a614ea8495a79058fcd7299de3",
+  "platform-tools/fastboot": "026bd9ba0839ced8ff13a5a5d3010ce27ae11258702934df6eb22f3013a29242",
+  "platform-tools/source.properties": "360a713f5700c3a1b2d5bbb8ed01c6d1ade768c3f7971df668b7234c057561a9",
+  "x8f/avbtool.py": "1f1fddd2764eba76dc659415406062251edcf2eb6b4e83b0f01d0224cd631281",
+  "x8f/ota-public.der": "14b8d4440a38301fa3af085bf243728f1cacee27f19b01d0eaf9ec532b3b36d1",
+  "x8f/payload_2.0.121_183c2.bin": "85974a4e6249d0755c6d5c989d5748d7f91ee3a26cbb11d7aaa38a5c68c251af",
+  "x8f/reference-system.avbpubkey": "2c687cde73a1e92e4112893b83f9bee7ab02cf088025bf416cc51d04369f5888",
+  "whisper/config.json": "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828",
+  "whisper/model.bin": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+  "whisper/tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+  "whisper/vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小帕 · 卡通布局</title>
+<link rel="icon" href="whale/rest-still.webp">
+<link rel="stylesheet" href="layout.css">
+<script defer src="coiny-clock.js"></script>
+<script defer src="layout.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1><img src="whale/rest-still.webp" alt="">小帕<span>卡通布局</span></h1>
+    <div class="row actions">
+      <small role="status" id="status"></small>
+      <button class="icon" id="undo" title="撤销 (⌘Z)" aria-label="撤销" disabled><svg viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M4 10h11a6 6 0 0 1 0 12h-4"/></svg></button>
+      <button class="icon" id="redo" title="重做 (⇧⌘Z)" aria-label="重做" disabled><svg viewBox="0 0 24 24"><path d="m16 5 5 5-5 5m4-5H9a6 6 0 0 0 0 12h4"/></svg></button>
+      <button id="save" disabled><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 3v6h8V3M7 21v-7h10v7"/></svg>保存布局</button>
+    </div>
+  </header>
+  <div class="workspace">
+    <section aria-label="布局预览">
+      <div class="toolbar">
+        <div class="row">
+          <div class="tabs" id="device" aria-label="设备"><button>Pro 8</button><button>LX04</button></div>
+          <small id="resolution"></small>
+        </div>
+        <div id="mode" class="tabs" aria-label="显示内容"><button aria-pressed="true">完整界面</button><button>只看角色</button><button>只看背景</button><button>待机时钟</button></div>
+      </div>
+      <div id="view">
+        <div id="screen">
+          <img id="scene" src="01.png" alt="" draggable="false">
+  <svg id="whale-clock" aria-hidden="true"></svg>
+          <div id="piece-avatar" class="item"><img id="avatar" src="whale/rest-still.webp" draggable="false" alt="小帕"></div>
+          <img id="reference" src="whale/rest-still.webp" alt="安静待命对照" draggable="false" hidden>
+          <div id="piece-time" class="item">09:41</div>
+          <div id="piece-battery" class="item"><span class="battery"></span>86%</div>
+          <div id="piece-connect" class="item"><em></em>Mac 已连接<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 7M20 5v6h-6"/></svg></div>
+          <div id="piece-clockLayout" class="item" role="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span>竖排</span></div>
+          <div id="piece-newSession" class="item"><svg viewBox="0 0 24 24"><path d="M11 4H6Q3 4 3 7V18Q3 21 6 21H17Q20 21 20 18V13M9 15L10 11 18 3Q20 1 21 3Q23 5 21 6L13 14Z"/></svg>新建会话</div>
+          <div id="piece-sessions" class="item"><svg viewBox="0 0 24 24"><path d="M7 17L3 20V7Q3 3 7 3H17Q21 3 21 7V13Q21 17 17 17ZM8 8H16M8 12H13"/></svg>会话列表</div>
+          <div id="piece-style" class="item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="11" ry="3" transform="rotate(-30 12 12)"/><circle cx="4" cy="6" r="1"/></svg>切换形象</div>
+          <div id="piece-settings" class="item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M9 4l1-2h4l1 2 2 1 2-1 2 3-1 3 2 1v3l-2 1-1 2 1 2-3 2-2-1-2 2h-3l-1-2-3-1-1 1-2-3 1-2-2-2v-3l2-1 1-3 3-1z"/></svg></div>
+          <div id="piece-caption" class="item"><span id="caption"></span></div>
+          <div id="piece-voiceWake" class="item"><svg viewBox="0 0 24 24"><path d="M3 10V14M7 6V18M12 2V22M16.5 7V17M21 10V14"/></svg>语音唤醒<span class="switch"></span></div>
+          <div id="piece-talk" class="item">
+            <svg viewBox="0 0 288 92" aria-hidden="true">
+              <defs>
+                <linearGradient id="pearl" x2="0" y2="1"><stop stop-color="#fbffff"/><stop offset="1" stop-color="#99e3ff"/></linearGradient>
+                <path id="whale" d="M5 51C5 22 34 12 72 12C155 10 182 13 214 33C231 43 238 37 244 29C228 29 220 19 218 6C234 5 245 9 251 19C257 8 270 4 282 5C281 20 272 31 258 33C244 76 184 78 105 78C45 78 5 76 5 51Z"/>
+                <path id="fin" d="M55 67Q59 86 83 86Q79 73 70 68"/>
+              </defs>
+              <use href="#whale" stroke="white" stroke-width="9"/><use href="#fin" stroke="white" stroke-width="8"/>
+              <use href="#whale" fill="url(#pearl)" stroke="#164575" stroke-width="4"/>
+              <use href="#fin" fill="#86d4ff" stroke="#164575" stroke-width="3.3"/>
+              <path d="M6 54Q17 62 27 54" stroke="#164575" stroke-width="3.3"/>
+              <path d="M27 30Q38 23 57 22" stroke="white" stroke-width="4"/>
+              <g stroke="none"><circle cx="39" cy="42" r="5.8" fill="#164575"/><circle cx="37.5" cy="40" r="1.9" fill="white"/><ellipse cx="49.5" cy="52" rx="7.5" ry="3" fill="#ff9da9"/></g>
+            </svg><span>按住说话</span></div>
+          <div id="piece-replay" class="item"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/><path d="M11 9l5 3-5 3z"/></svg>重播</div>
+          <div id="piece-stopSpeech" class="item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" fill="currentColor"/></svg>停止播报</div>
+          <i id="guideX" hidden></i><i id="guideY" hidden></i>
+        </div>
+      </div>
+      <div class="scenes">
+        <div class="row"><h2>背景</h2><small>按 1–4 切换</small></div>
+        <a id="original" target="_blank" rel="noopener">查看原图<svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      </div>
+      <nav id="choices" aria-label="背景选项"></nav>
+    </section>
+    <aside>
+      <div class="posePanel">
+        <div class="row spread"><h2>单个动作</h2><button class="text" id="resetPose">复位当前大小</button></div>
+        <div class="row"><select id="pose" aria-label="角色动作"></select><button id="still" aria-pressed="false">暂停动画</button></div>
+        <div class="rangeLine">
+          <label for="poseScale">当前动作大小</label>
+          <label class="field"><input id="poseScaleNumber" type="number" min="40" max="160" step="1" aria-label="当前动作大小数值">%</label>
+        </div>
+        <input id="poseScale" type="range" min="40" max="160" step="1">
+        <button id="compare" type="button" aria-pressed="false" disabled>按住对比待命姿势</button>
+      </div>
+      <div class="block placement">
+        <div class="row spread"><h2>整体布局</h2><button class="text" id="resetItem">复位所选</button></div>
+        <select aria-label="选择要调整的元素" id="target"></select>
+        <div id="sliders"></div>
+        <div class="row checks">
+          <label class="check"><input id="snap" type="checkbox" checked>自动对齐</label>
+          <label class="check"><input id="longText" type="checkbox">试播两行字幕</label>
+        </div>
+      </div>
+      <div class="block tips">
+        <p>单独缩放时保持脚底对齐。拖动角色可一起移动全部动作，方向键微调。</p>
+        <p>两款机型分开调整，一起保存。时间、电量与连接状态为示意。</p>
+        <div class="row spread"><button class="text" id="resetDevice">重置此机型</button><button class="text" id="export">导出布局</button></div>
+      </div>
+    </aside>
+  </div>
+  <div id="notice" role="alert" hidden></div>
+</main>
+</body>
+</html>

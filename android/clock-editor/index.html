@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>粒子时钟 · PA</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+<script src="/renderer.js" defer></script>
+<script src="/clock.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="center" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+<symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3m-6 14 3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18" stroke-dasharray="2 3"/></symbol>
+<symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1 7"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8M8 11l3 3 5-6"/></symbol>
+<symbol id="undo-icon" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11c4 0 6 3 6 7"/></symbol>
+<symbol id="compare-icon" viewBox="0 0 24 24"><path d="M12 3v18M9 5H4v14h5m6-14h5v14h-5"/></symbol>
+<symbol id="play-icon" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol>
+<symbol id="clock-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+</defs></svg>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><ellipse cx="17" cy="17" rx="15" ry="7" transform="rotate(-35 17 17)"/><circle cx="17" cy="17" r="11"/><circle cx="28" cy="8" r="2.9" fill="#ffc552" stroke="none"/></svg> PA</div>
+<span class="slash"></span><h1>粒子时钟</h1>
+<div class="device"><i id="led"></i><span>小米家庭屏 8 Pro</span><span id="link">正在连接</span></div>
+</div></header>
+<main>
+<section class="preview" aria-label="时钟预览">
+<div class="tools">
+<div class="switch modes" role="group" aria-label="仅切换网页预览">
+<button data-mode="live" aria-pressed="true"><svg><use href="#clock-icon"/></svg>实时时间</button>
+<button data-mode="sample" aria-pressed="false" title="查看数字 8 的笔画和留白">08:08:08</button>
+<button data-mode="roll" aria-pressed="false" title="循环预览跨小时进位"><svg><use href="#play-icon"/></svg>进位回放</button>
+</div>
+<button id="guides" aria-pressed="false" title="辅助线" aria-label="辅助线"><svg><use href="#grid"/></svg><span>辅助线</span></button>
+<button id="fullscreen" title="全屏预览" aria-label="全屏预览"><svg><use href="#fit"/></svg></button></div>
+<div id="scene">
+<canvas width="1280" height="800" tabindex="0" aria-label="拖动时钟调整位置，方向键微调，按住 Shift 加速。"></canvas>
+<div id="lines" hidden><div id="bounds"></div></div>
+<div id="fallback" hidden></div>
+<button id="exit" aria-label="退出全屏">退出全屏</button>
+</div>
+<div class="under"><svg><use href="#move"/></svg><span>拖动定位<span class="wide">，方向键微调</span></span>
+<span id="offset"></span>
+<button id="compare" disabled title="按住查看上次保存的效果"><svg><use href="#compare-icon"/></svg><span>按住对比</span></button>
+</div>
+</section>
+<aside>
+<div class="panel-head"><h2>时钟参数</h2>
+<button id="undo" title="撤销" aria-label="撤销" disabled><svg><use href="#undo-icon"/></svg></button>
+<button id="redo" title="重做" aria-label="重做" disabled><svg><use href="#undo-icon"/></svg></button>
+<span class="slash"></span>
+<button id="restore" disabled>还原已保存</button>
+</div>
+<div id="tabs" role="tablist" aria-label="参数分组"></div>
+<div id="panels"></div>
+<div class="end">
+<div class="foot"><button id="reset" title="恢复全部默认值，仅影响预览"><svg><use href="#reset-icon"/></svg>重置全部</button>
+<span id="status" role="status">正在读取参数…</span></div>
+<button id="apply" disabled><svg><use href="#send"/></svg>保存并应用到家庭屏</button>
+</div>
+</aside>
+</main>
+</body></html>

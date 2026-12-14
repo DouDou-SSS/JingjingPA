@@ -1,0 +1,4 @@
+- insert:
+    - id: pa-lx04-harness
+      name: ./session-bridge.mjs
+      inject: [workspaceController, workspaceRegistry, sessionController, sessions, permissionPresets]

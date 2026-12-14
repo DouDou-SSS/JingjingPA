@@ -1,0 +1,4 @@
+小帕 · 大肥鱼
+角色参考作者 YunYueSama
+https://github.com/YunYueSama/codex-deepseek-pet
+PA 基于选定的角色参考图重新设计了表情和动作，经过视频生成、剪辑、去背景、校色和缩放。原许可和素材说明见同目录的 LICENSE 和 ASSET_LICENSE.md。
