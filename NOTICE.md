@@ -2,6 +2,14 @@
 
 **感谢 [huacao59109/deploy-nabu-lx04](https://github.com/huacao59109/deploy-nabu-lx04)** 公开 LX04 部署经验。我们参考了[材料路径和校验值](https://github.com/huacao59109/deploy-nabu-lx04/blob/39b9cb866b4a94a80250de409265acc9e0d8ed84/scripts/prepare.py)、[Windows 刷机记录](https://github.com/huacao59109/deploy-nabu-lx04/blob/main/references/flashing.md)与分阶段检查思路。鲸鲸PA 独立实现了自己的 Android 客户端、Mac 网关和会话接入。两者的软件、配置和唤醒方案不同。上游 Nabu APK 与固件未随仓库分发。
 
+### 大肥鱼角色署名与使用范围
+
+原型「溟月」来自[上善无形](https://t.bilibili.com/1231980045693616162)，DeepSeek 女仆鲸鱼娘由 [ZipZipPipe](https://www.pixiv.net/artworks/148186519) 二次设计，见[原作许可说明](https://www.bilibili.com/video/BV1tE9XBbErS/)。Q 版角色和动画作者 **YunYueSama**，仓库 [YunYueSama/codex-deepseek-pet](https://github.com/YunYueSama/codex-deepseek-pet)。保留[上游完整署名许可](android/assets/licenses/whale/LICENSE)和[素材来源说明](android/assets/licenses/whale/ASSET_LICENSE.md)。
+
+鲸鲸PA 重绘了部分表情和动作，剪辑、校色并制作透明动画，另从上游整身图集编排了待机动作。**角色改编、衍生动画及预览图中的角色部分按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 共享**。请署名、注明改动、仅作非商业使用，并以相同方式共享改编内容。详见[完整署名和修改记录](android/assets/licenses/whale/PA.txt)。个别社区参考图的原始来源仍待核实。
+
+独立原创代码和文档继续采用 [MIT](LICENSE)。角色、字体、模型和其他第三方内容遵循各自的许可。本社区项目不代表相关作者、小米或 DeepSeek 官方。
+
 | 内容 | 来源与许可 |
 | --- | --- |
 | 鲸鲸PA 原创代码及文档 | [MIT](LICENSE) |

@@ -1,0 +1,18 @@
+{
+  "revision": "e3c4596fa146d10bcfa78d0e01d33a883cbdd157",
+  "files": {
+    "manifest.v4.json": "d8bc92d1d3edb86e3695aec965284c38d7295beb3855eb769a72e428ef14ee76",
+    "dense-wave-512.webp": "8f1d0604f67ff294c2bdb16a9fc7cf98a3b32f6578f9be0ffd803aa1a8468c37",
+    "dense-dance-512.webp": "5d515e6082e3a368dbfa4dd4093687177af6982293973a9378d72c2402a7ebe6",
+    "inbetween-sleep-512.webp": "80c08aed41e696e684e9d4bbbc82f15b1e8e643f2ad1aa25e18faa8fc4cea507",
+    "inbetween-jump-512.webp": "6a876e25f6672e1945dac187aa60b72b6eefc8802f1edd903acdf96fdd72ac4f",
+    "story-hum-512.webp": "837c88e9ee2027540ffa7930dc9bdf580f0d89fb667733d195e34dd7e9dddd2d",
+    "story-tail-512.webp": "016032123247185e124ad1c09360b300cf3235c8c96a47debbe3761241615570",
+    "story-token-512.webp": "266e6d66e94ceeae0862053e7543b2798bcc2d61f60c8c11590208b11799548a",
+    "dense-idle-512.webp": "889db760ec8e27341780110734b8285208b1de07315dcfba5c60c791d3de8ef6",
+    "actions-512.webp": "29490a6ff76369e4c77e31407db32713abbb8b8d3454ff185553d23a7615e9ca",
+    "expressions-512.webp": "663e60d3b82891bb58ba5681712a0f67d62a5085e1b5dabab5df6f86c0e4d242",
+    "work-feedback-512.webp": "615c91750f8e8fae273b9e8ef4f7d99ddc13fe5a7dfa00b0db31c75e59f96c83",
+    "work-think-512.webp": "b105cdc3625559d17beb59ceb641229f44e4c3d7dde1d9e4f58d545ca18e9fcb"
+  }
+}

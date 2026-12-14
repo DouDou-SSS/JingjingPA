@@ -11,7 +11,7 @@ const states = [
   ['WORKING', 'NEUTRAL', 'working'], ['SPEAKING', 'NEUTRAL', 'speaking'], ['SPEAKING', 'HAPPY', 'happy'],
   ['SPEAKING', 'GENTLE', 'gentle']
 ];
-function webp(slug) {
+function webp(slug, duration) {
   const data = fs.readFileSync(path.join(root,'whale',slug+'.webp'));
   assert.equal(data.toString('ascii', 8, 12),'WEBP');
   let frames = 0, ms = 0, loops;
@@ -21,7 +21,8 @@ function webp(slug) {
     if (key==='ANMF') { frames++; ms+=data.readUIntLE(p+20,3); }
   }
   assert.equal(loops,0);
-  assert(frames>=120 && ms>=5000 && Math.abs(ms-frames*1000/24)<1);
+  if(duration) assert(frames>=5 && ms===duration,slug+' timing');
+  else assert(frames>=120 && ms>=5000 && Math.abs(ms-frames*1000/24)<1);
   return ms;
 }
 (async()=>{
@@ -132,12 +133,48 @@ function webp(slug) {
         else assert(digits.every(d=>Math.abs(d.y-digits[0].y)<height*.02) && digits[1].right<digits[2].left);
         await page.evaluate(vertical=>window.paClock(true,vertical),mode==='horizontal');
       }
-      await checkPose('rest');
       await page.evaluate(()=>window.paClock(false));
+      await checkPose('rest');
+      // The minute test above already drew a clip. Start from a fresh deck.
+      await page.goto(url);
+      await page.evaluate(data=>window.paSetLayout(data),profile);
+      await command('REST','NEUTRAL'); await checkPose('rest');
+      const catalog=await page.evaluate(()=>window.paIdleClips);
+      assert.equal(Object.keys(catalog).length,12);
+      // Observe a complete shuffle cycle with real image decodes and a virtual clock.
+      await page.evaluate(()=>window.paClock(true,true));
+      const seen=new Set(); let previous;
+      for (let i=0;i<=12;i++){
+        await page.clock.fastForward(6050);
+        const key=await page.evaluate(()=>document.getElementById('character').src.split('/').pop().split('.')[0]);
+        assert(key in catalog,key);
+        assert.notEqual(key,previous,'consecutive repeat '+key);
+        previous=key;
+        if(i===12)break;
+        assert(!seen.has(key),key);seen.add(key);
+        const duration=webp(key,catalog[key][1]);
+        await checkPose(key);
+        assert(await clock.isVisible());
+        await page.clock.fastForward(duration+40);
+        await checkPose('rest');
+      }
+      assert.equal(seen.size,12);
+      await command('GREETING','NEUTRAL');
+      await page.clock.fastForward(10000);await checkPose('greeting');
+      await command('REST','NEUTRAL');
+      await page.clock.fastForward(6100);
+      await command('REST','NEUTRAL',false);
+      await page.clock.fastForward(12000);await check('rest-still');
+      await command('REST','NEUTRAL');
+      await page.clock.fastForward(6100);
+      await page.evaluate(()=>window.paClock(false));
+      await checkPose('rest');
+      await page.clock.fastForward(60000);await checkPose('rest');
+      console.log('OK',device,'12 idle clips, interrupt, pause, touch and clock');
       assert(!await clock.isVisible());
       console.log('OK',device,'eight pose scales and common foot anchor',ground);
     }
     assert.deepEqual(errors,[]);
-    console.log('OK, eight active animations, simulated hour idle without rice, working, interrupt and pause');
+    console.log('PASS 8 original animations, 12 idle clips, no rice, clock, interrupt and pause');
   } finally {await browser.close()}
 })().catch(e=>{console.error(e); process.exitCode=1});

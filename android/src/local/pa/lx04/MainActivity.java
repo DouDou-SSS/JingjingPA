@@ -121,6 +121,21 @@ public final class MainActivity extends Activity {
         });
         panel.sessions.setOnClickListener(view -> openSessions());
         panel.connect.setOnClickListener(view -> send("connect"));
+        panel.settings.setOnLongClickListener(view -> {
+            // Keep the settings tap and the particle screen unchanged.
+            if (panel.usesParticles()) return false;
+            StringBuilder credit = new StringBuilder();
+            try (java.io.BufferedReader reader = new java.io.BufferedReader(
+                    new java.io.InputStreamReader(getAssets().open("licenses/whale/PA.txt"), "UTF-8"))) {
+                String line;
+                while ((line = reader.readLine()) != null) credit.append(line).append('\n');
+            } catch (java.io.IOException error) {
+                return false;
+            }
+            showSessionsDialog(new AlertDialog.Builder(this).setTitle("角色与授权")
+                .setMessage(credit.toString()).setPositiveButton("关闭", null));
+            return true;
+        });
         panel.settings.setOnClickListener(view -> {
             Intent settings = new Intent(Settings.ACTION_SETTINGS);
             if (settings.resolveActivity(getPackageManager()) == null) {

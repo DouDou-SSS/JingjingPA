@@ -126,7 +126,9 @@ const capture=process.env.PA_LAYOUT_CAPTURE;
     }
     const beforePoses=await read();
     const keys=await page.locator('#pose option').evaluateAll(options=>options.map(o=>o.value));
-    assert.deepEqual(keys,['rest','greeting','listening','waiting','working','speaking','happy','gentle']);
+    const idle = await page.evaluate(()=>Object.keys(window.paIdleClips));
+    assert.equal(idle.length,12);
+    assert.deepEqual(keys,['rest','greeting','listening','waiting','working','speaking','happy','gentle',...idle]);
     const setScale=async n=>{
       await page.fill('#poseScaleNumber',String(n));
       await page.press('#poseScaleNumber','Enter');
@@ -227,6 +229,19 @@ const capture=process.env.PA_LAYOUT_CAPTURE;
       const bad=structuredClone(changed);bad.devices.x8f.poseScales.working=scale;
       assert.equal((await requestSave(bad)).status(),400);
     }
+    const oldLayout=structuredClone(changed);
+    for(const p of Object.values(oldLayout.devices))for(const key of idle) delete p.poseScales[key];
+    assert.equal((await requestSave(oldLayout)).status(),400);
+    await page.evaluate(()=>localStorage.clear());
+    fs.writeFileSync(destination,JSON.stringify(oldLayout));
+    await page.reload();await page.waitForSelector('#target option',{state:'attached'});
+    const migrated=await read();
+    for(const [key,p] of Object.entries(migrated.devices)){
+      assert.deepEqual(p.items,changed.devices[key].items);
+      for(const slug of idle)assert.equal(p.poseScales[slug],100);
+      assert.equal(p.poseScales.working,changed.devices[key].poseScales.working);
+    }
+    assert.deepEqual(JSON.parse(fs.readFileSync(destination)),oldLayout);
     const legacy=structuredClone(changed);
     for(const profile of Object.values(legacy.devices))delete profile.items.clockLayout;
     assert.equal((await requestSave(legacy)).status(),400);
@@ -250,7 +265,7 @@ const capture=process.env.PA_LAYOUT_CAPTURE;
     assert.equal(upgraded.version,2);
     for(const [key,profile] of Object.entries(legacy.devices)){
       assert.deepEqual(upgraded.devices[key].items,changed.devices[key].items);
-      assert.deepEqual(Object.values(upgraded.devices[key].poseScales),Array(9).fill(100));
+      assert.deepEqual(Object.values(upgraded.devices[key].poseScales),Array(keys.length+1).fill(100));
     }
     await setScale(86);await page.click('#save');
     await page.waitForFunction(()=>document.getElementById('status').textContent==='已保存到 Mac');
@@ -277,7 +292,7 @@ const capture=process.env.PA_LAYOUT_CAPTURE;
     await checkHidden();
     assert.deepEqual(JSON.parse(fs.readFileSync(destination)),await read());
     assert.deepEqual(errors,[]);
-    console.log('PASS both profiles, 27 drag targets, vertical/horizontal clock, v2 migration, 4 scenes, 16 live scales, v1 migration, hidden rice URL fallback, archived settings preserved');
+    console.log('PASS both profiles, 27 drag targets, vertical/horizontal clock, v2 migration, 4 scenes, 40 live scales, v1 migration, hidden rice URL fallback, archived settings preserved');
   } finally{
     await browser.close();
   }

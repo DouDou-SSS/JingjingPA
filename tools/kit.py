@@ -20,8 +20,8 @@ HOME = Path(os.environ.get("PA_RECOVERY", Path.home() / "Library/Application Sup
 MAT = HOME / "materials"
 HASHES = json.loads((REC / "materials.json").read_text())
 IMAGES = json.loads((REC / "x8f/images.json").read_text())
-CURRENT = "0.21.2"
-APKS = {CURRENT: "a1a3dde66f4e551b60bd7d082cae41f289d8698443daa733ba9e3cb064bec2f3"}
+CURRENT = "0.22.0"
+APKS = {CURRENT: "2a316ca3aeb2a9abbc2d82612bf780734add0a3e62938427bbebcac6dc551f93"}
 CERT = "808618045e1591285d062170faa67e09dd073cbcbff708632a1fd2fb2e8dbb3d"
 LX_EXTRA = {"DA_Mi_Hikaru-resign.bin": "1832cb312efdde35634ccf0a100131ac4c182ef9bd22e51c35a0685f9ab3e880",
             "auth_sv5.auth": "84a89c4e7acd004afef3cd9c775980164ecd735c8aaa8566c58cb574eeee9b3e"}

@@ -12,7 +12,9 @@ CONTROLS = set("avatar time connect newSession sessions style settings caption "
                "voiceWake talk replay stopSpeech".split())
 DEVICES = {"x8f": (1280, 800), "lx04": (800, 480)}
 SCENES = ("01", "02", "03", "04")
-POSES = "rest greeting listening waiting working speaking happy gentle rice".split()
+ORIGINAL = "rest greeting listening waiting working speaking happy gentle rice".split()
+IDLE = "wave dance nap hop hum tail token stretch peek book ponder nod".split()
+POSES = ORIGINAL + IDLE
 
 
 def validate(data, *, reading=False):
@@ -36,7 +38,7 @@ def validate(data, *, reading=False):
             raise ValueError(key)
         if data["version"] == 2:
             scales = model["poseScales"]
-            if (not isinstance(scales, dict) or set(scales) != set(POSES)
+            if (not isinstance(scales, dict) or (set(scales) != set(POSES) and not (reading and set(scales) == set(ORIGINAL)))
                     or any(type(n) is not int or not 40 <= n <= 160 for n in scales.values())):
                 raise ValueError("poseScales")
         for name, pos in model["items"].items():
@@ -77,13 +79,15 @@ def create_server(root, port, target):
     files = {"/": (HERE / "index.html", "text/html; charset=utf-8"),
              "/layout.css": (HERE / "layout.css", "text/css; charset=utf-8"),
              "/coiny-clock.js": (HERE.parents[2] / "assets/mascot/coiny-clock.js", "text/javascript; charset=utf-8"),
+             "/idle-clips.js": (HERE.parents[2] / "assets/mascot/idle-clips.js", "text/javascript; charset=utf-8"),
              "/layout.js": (HERE / "layout.js", "text/javascript; charset=utf-8")}
     for code in SCENES:
         files[f"/{code}.png"] = ((root / "scenes" if (root / "scenes").is_dir() else root) / f"{code}.png", "image/png")
     for pose in POSES:
         for suffix in (".webp", "-still.webp"):
             name = f"whale/{pose}{suffix}"
-            files["/" + name] = (root / name, "image/webp")
+            location = HERE.parents[2]/"assets/mascot" if pose in IDLE else root
+            files["/" + name] = (location / name, "image/webp")
     for file, _ in files.values():
         if not file.is_file():
             raise FileNotFoundError(file)
